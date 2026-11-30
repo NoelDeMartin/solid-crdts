@@ -23,6 +23,11 @@ This specification uses the following terms:
     An RDF resource [[!RDF11-CONCEPTS]] identified by an IRI whose state is synchronized according to this specification via an associated [=metadata resource=] and [=operations=] within its [=authoritative document=].
   </dd>
 
+  <dt><dfn data-lt="managed property|managed properties">Managed property</dfn></dt>
+  <dd>
+    An RDF predicate, other than `rdf:type`, of a [=tracked resource=] whose values a [=client=] reads or writes as part of its data model for that resource. Whether a property is managed is specific to each [=client=]; a property may be managed by some [=clients=] and not others, or by none.
+  </dd>
+
   <dt><dfn data-lt="metadata resource|metadata resources">Metadata resource</dfn></dt>
   <dd>
     An RDF resource of type `crdt:Metadata` that records lifecycle timestamps for a single [=tracked resource=], as specified in <a href="#metadata"></a>.
@@ -50,7 +55,7 @@ This specification uses the following terms:
 
   <dt><dfn data-lt="inception operation|inception operations">Inception operation</dfn></dt>
   <dd>
-    A `crdt:SetPropertyOperation` generated upon the first [=operation=] on a [=tracked resource=] to record the initial values of a property at `crdt:createdAt`, as specified in <a href="#inception-operations"></a>.
+    A `crdt:SetPropertyOperation` that records the values of a property of a [=tracked resource=] not yet targeted by any `crdt:PropertyOperation`, dated at `crdt:createdAt`. It is generated either while recording a new [=operation=] (as specified in <a href="#inception-operations"></a>) or while backfilling (as specified in <a href="#backfilling-untracked-changes"></a>).
   </dd>
 
   <dt><dfn data-lt="untracked change|untracked changes">Untracked change</dfn></dt>

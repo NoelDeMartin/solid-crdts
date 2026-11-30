@@ -81,5 +81,5 @@ INSERT DATA {
 </aside>
 
 <p class="note">
-  For brevity, the update examples in this specification assume that earlier [=operations=] already exist for the [=tracked resource=] and therefore omit [=inception operations=]. On a resource's very first [=operation=], [=clients=] also emit [=inception operations=] as specified in <a href="#inception-operations"></a>.
+  For brevity, the update examples in this specification assume that earlier [=operations=] already exist for the [=tracked resource=] and therefore omit [=inception operations=]. When a [=managed property=] present on the [=tracked resource=] is not yet targeted by any `crdt:PropertyOperation`, [=clients=] also emit an [=inception operation=] for it as specified in <a href="#inception-operations"></a>.
 </p>
