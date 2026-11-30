@@ -3,6 +3,13 @@
     <head>
         <meta charset="utf-8" />
         <title>Solid CRDTs</title>
+        <style>
+            :not(pre) > code,
+            :not(pre) > samp {
+                color: #c83500;
+                color: light-dark(#c83500, #ff8a5b);
+            }
+        </style>
         <script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" defer></script>
         <script class="remove">
             var respecConfig = {
@@ -29,13 +36,28 @@
                         publisher: 'Solid Community Group',
                     },
                 },
+                postProcess: [
+                    () => {
+                        document.querySelectorAll('table:not([class])').forEach((table) => {
+                            table.classList.add('data');
+                        });
+                    },
+                ],
             };
         </script>
     </head>
     <body>
         <section id="abstract" data-include="sections/abstract.md" data-include-format="markdown"></section>
-        <section id="operations" data-include="sections/operations.md" data-include-format="markdown"></section>
+        <section
+            id="introduction"
+            class="informative"
+            data-include="sections/introduction.md"
+            data-include-format="markdown"
+        ></section>
+        <section id="conformance" data-include="sections/conformance.md" data-include-format="markdown"></section>
+        <section id="terminology" data-include="sections/terminology.md" data-include-format="markdown"></section>
         <section id="metadata" data-include="sections/metadata.md" data-include-format="markdown"></section>
+        <section id="operations" data-include="sections/operations.md" data-include-format="markdown"></section>
         <section id="deletions" data-include="sections/deletions.md" data-include-format="markdown"></section>
         <section
             id="synchronization"
@@ -43,11 +65,10 @@
             data-include-format="markdown"
         ></section>
         <section
-            id="glossary"
+            id="security-privacy"
             class="informative"
-            data-include="sections/glossary.md"
+            data-include="sections/security-privacy.md"
             data-include-format="markdown"
         ></section>
-        <section id="conformance"></section>
     </body>
 </html>
