@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "serve . --listen ${PORT:-3000}",
+        "dev": "serve . --listen ${PORT:-3210}",
         "build": "mkdir -p dist && respec --localhost --port 3100 --haltonerror --haltonwarn --timeout 60 index.html dist/index.html",
         "deploy": "noeldemartin-deploy-app"
     },
