@@ -26,6 +26,8 @@ Operations whose type is a subclass of `crdt:PropertyOperation` MUST additionall
 | --------------- | ----------- | ----------- | ---------- | -------------------------------------------- |
 | `crdt:property` | MUST        | 1           | IRI        | The RDF predicate affected by the operation. |
 
+The value of `crdt:property` MUST NOT be `rdf:type`. The types of a [=tracked resource=] are not part of the state recorded by [=operations=], so they are not tracked, merged, or backfilled.
+
 Operations whose type is a subclass of `crdt:PropertyValueOperation` MUST additionally include:
 
 | Property     | Requirement | Cardinality | Value Type                | Description                                          |
