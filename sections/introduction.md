@@ -8,7 +8,7 @@ A [=local-first=] architecture [[LOCAL-FIRST]] allows applications to operate ag
 
 This specification is guided by the following goals:
 
-- **Server agnosticism**: All CRDT state is expressed as standard RDF triples and manipulated using standard Solid Protocol HTTP and SPARQL Update [[SPARQL11-UPDATE]] requests. No server-side CRDT support is required.
+- **Server agnosticism**: All CRDT state is expressed as standard RDF triples and manipulated using standard Solid Protocol HTTP requests. No server-side CRDT support is required.
 - **Interoperability with non-CRDT clients**: Canonical RDF triples describing a [=tracked resource=] remain directly readable and writable by Solid applications that do not implement this specification. Conforming [=clients=] detect and reconcile [=untracked changes=] made by such applications.
 - **Minimal storage overhead for static resources**: Resources that are created and never modified do not require an operation log until their first update (see [](#inception-operations)).
 - **Support for permanent deletion**: In contrast to append-only CRDT logs where historical data can never be erased, this specification supports both [=soft deletion=] and [=permanent deletion=] via [=tombstones=] to accommodate user privacy requirements.
