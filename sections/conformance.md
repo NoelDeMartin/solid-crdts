@@ -22,5 +22,6 @@ The following namespace prefixes are used throughout this specification:
 | `rdfs`   | `http://www.w3.org/2000/01/rdf-schema#`       |
 | `xsd`    | `http://www.w3.org/2001/XMLSchema#`           |
 | `schema` | `https://schema.org/`                         |
+| `solid`  | `http://www.w3.org/ns/solid/terms#`           |
 
-Examples in this specification are serialized in Turtle [[?TURTLE]] or SPARQL 1.1 Update [[?SPARQL11-UPDATE]].
+Examples in this specification are serialized in Turtle [[?TURTLE]] or N3 Patch [[SOLID-PROTOCOL]].

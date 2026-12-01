@@ -53,23 +53,25 @@ When restoring a [=soft-deleted=] resource, a [=client=] MUST:
 
 <aside class="example" title="Soft-deleting a recipe with crdt:DeleteOperation">
 
-```sparql
-PREFIX crdt: <http://www.w3.org/ns/solid/crdt#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+```n3
+@prefix solid: <http://www.w3.org/ns/solid/terms#> .
+@prefix crdt: <http://www.w3.org/ns/solid/crdt#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-DELETE DATA {
-  <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
-} ;
-INSERT DATA {
-  <#it-metadata>
-    crdt:updatedAt "2026-11-27T14:00:00Z"^^xsd:dateTime ;
-    crdt:deletedAt "2026-11-27T14:00:00Z"^^xsd:dateTime .
+_:patch a solid:InsertDeletePatch ;
+  solid:deletes {
+    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
+  } ;
+  solid:inserts {
+    <#it-metadata>
+      crdt:updatedAt "2026-11-27T14:00:00Z"^^xsd:dateTime ;
+      crdt:deletedAt "2026-11-27T14:00:00Z"^^xsd:dateTime .
 
-  <#it-operation-05c63b4f26c163ab3298647cbb2c18e9>
-    a crdt:DeleteOperation ;
-    crdt:date "2026-11-27T14:00:00Z"^^xsd:dateTime ;
-    crdt:resource <#it> .
-}
+    <#it-operation-05c63b4f26c163ab3298647cbb2c18e9>
+      a crdt:DeleteOperation ;
+      crdt:date "2026-11-27T14:00:00Z"^^xsd:dateTime ;
+      crdt:resource <#it> .
+  } .
 ```
 
 </aside>

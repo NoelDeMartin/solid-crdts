@@ -39,15 +39,17 @@ A Solid application that does not implement this specification updates the recip
 
 <aside class="example" title="Updating a recipe without CRDTs">
 
-```sparql
-PREFIX schema: <https://schema.org/>
+```n3
+@prefix solid: <http://www.w3.org/ns/solid/terms#> .
+@prefix schema: <https://schema.org/> .
 
-DELETE DATA {
-  <#it> schema:name "Ramen" .
-} ;
-INSERT DATA {
-  <#it> schema:name "Tonkotsu Ramen" .
-}
+_:patch a solid:InsertDeletePatch ;
+  solid:deletes {
+    <#it> schema:name "Ramen" .
+  } ;
+  solid:inserts {
+    <#it> schema:name "Tonkotsu Ramen" .
+  } .
 ```
 
 </aside>
@@ -56,26 +58,28 @@ A [=client=] implementing this specification performs the same update to the can
 
 <aside class="example" title="Updating a recipe with CRDTs">
 
-```sparql
-PREFIX schema: <https://schema.org/>
-PREFIX crdt: <http://www.w3.org/ns/solid/crdt#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+```n3
+@prefix solid: <http://www.w3.org/ns/solid/terms#> .
+@prefix schema: <https://schema.org/> .
+@prefix crdt: <http://www.w3.org/ns/solid/crdt#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-DELETE DATA {
-  <#it> schema:name "Ramen" .
-  <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
-} ;
-INSERT DATA {
-  <#it> schema:name "Tonkotsu Ramen" .
-  <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
+_:patch a solid:InsertDeletePatch ;
+  solid:deletes {
+    <#it> schema:name "Ramen" .
+    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
+  } ;
+  solid:inserts {
+    <#it> schema:name "Tonkotsu Ramen" .
+    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
 
-  <#it-operation-e43a44d3e7b373303dac6f11c58f56eb>
-    a crdt:SetPropertyOperation ;
-    crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
-    crdt:property schema:name ;
-    crdt:resource <#it> ;
-    crdt:value "Tonkotsu Ramen" .
-}
+    <#it-operation-e43a44d3e7b373303dac6f11c58f56eb>
+      a crdt:SetPropertyOperation ;
+      crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
+      crdt:property schema:name ;
+      crdt:resource <#it> ;
+      crdt:value "Tonkotsu Ramen" .
+  } .
 ```
 
 </aside>

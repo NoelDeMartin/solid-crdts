@@ -97,26 +97,28 @@ A [=client=] SHOULD use `crdt:SetPropertyOperation` when replacing the complete 
 
 <aside class="example" title="Replacing all values of a property with crdt:SetPropertyOperation">
 
-```sparql
-PREFIX schema: <https://schema.org/>
-PREFIX crdt: <http://www.w3.org/ns/solid/crdt#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+```n3
+@prefix solid: <http://www.w3.org/ns/solid/terms#> .
+@prefix schema: <https://schema.org/> .
+@prefix crdt: <http://www.w3.org/ns/solid/crdt#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-DELETE DATA {
-  <#it> schema:recipeIngredient "Broth", "Noodles", "Toppings" .
-  <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
-} ;
-INSERT DATA {
-  <#it> schema:recipeIngredient "Instant Ramen Cup", "Hot Water" .
-  <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
+_:patch a solid:InsertDeletePatch ;
+  solid:deletes {
+    <#it> schema:recipeIngredient "Broth", "Noodles", "Toppings" .
+    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
+  } ;
+  solid:inserts {
+    <#it> schema:recipeIngredient "Instant Ramen Cup", "Hot Water" .
+    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
 
-  <#it-operation-ccb712f2b61a0c12284f728f408911e9>
-    a crdt:SetPropertyOperation ;
-    crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
-    crdt:property schema:recipeIngredient ;
-    crdt:resource <#it> ;
-    crdt:value "Instant Ramen Cup", "Hot Water" .
-}
+    <#it-operation-ccb712f2b61a0c12284f728f408911e9>
+      a crdt:SetPropertyOperation ;
+      crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
+      crdt:property schema:recipeIngredient ;
+      crdt:resource <#it> ;
+      crdt:value "Instant Ramen Cup", "Hot Water" .
+  } .
 ```
 
 </aside>
@@ -133,25 +135,27 @@ A `crdt:AddPropertyOperation` adds one or more triples to the [=tracked resource
 
 <aside class="example" title="Adding a value to a property with crdt:AddPropertyOperation">
 
-```sparql
-PREFIX schema: <https://schema.org/>
-PREFIX crdt: <http://www.w3.org/ns/solid/crdt#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+```n3
+@prefix solid: <http://www.w3.org/ns/solid/terms#> .
+@prefix schema: <https://schema.org/> .
+@prefix crdt: <http://www.w3.org/ns/solid/crdt#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-DELETE DATA {
-  <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
-} ;
-INSERT DATA {
-  <#it> schema:recipeIngredient "Tare" .
-  <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
+_:patch a solid:InsertDeletePatch ;
+  solid:deletes {
+    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
+  } ;
+  solid:inserts {
+    <#it> schema:recipeIngredient "Tare" .
+    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
 
-  <#it-operation-e12707330e02005fa41e7f5a83c10eaa>
-    a crdt:AddPropertyOperation ;
-    crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
-    crdt:property schema:recipeIngredient ;
-    crdt:resource <#it> ;
-    crdt:value "Tare" .
-}
+    <#it-operation-e12707330e02005fa41e7f5a83c10eaa>
+      a crdt:AddPropertyOperation ;
+      crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
+      crdt:property schema:recipeIngredient ;
+      crdt:resource <#it> ;
+      crdt:value "Tare" .
+  } .
 ```
 
 </aside>
