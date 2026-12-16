@@ -67,15 +67,15 @@ A [=client=] implementing this specification performs the same update to the can
 _:patch a solid:InsertDeletePatch ;
   solid:deletes {
     <#it> schema:name "Ramen" .
-    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
+    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00.000Z"^^xsd:dateTime .
   } ;
   solid:inserts {
     <#it> schema:name "Tonkotsu Ramen" .
-    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
+    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00.000Z"^^xsd:dateTime .
 
-    <#it-operation-e43a44d3e7b373303dac6f11c58f56eb>
+    <#it-operation-bc319ef7a91463e6b858974c806b3b54>
       a crdt:SetPropertyOperation ;
-      crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
+      crdt:date "2026-11-27T12:00:00.000Z"^^xsd:dateTime ;
       crdt:property schema:name ;
       crdt:resource <#it> ;
       crdt:value "Tonkotsu Ramen" .

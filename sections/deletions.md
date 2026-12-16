@@ -33,7 +33,7 @@ A [=tombstone=] MUST be an RDF resource identified by an IRI within the [=author
 
 <#it-tombstone> a crdt:Tombstone ;
   crdt:resource <#it> ;
-  crdt:deletedAt "2026-11-27T14:00:00Z"^^xsd:dateTime .
+  crdt:deletedAt "2026-11-27T14:00:00.000Z"^^xsd:dateTime .
 ```
 
 </aside>
@@ -60,16 +60,16 @@ When restoring a [=soft-deleted=] resource, a [=client=] MUST:
 
 _:patch a solid:InsertDeletePatch ;
   solid:deletes {
-    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
+    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00.000Z"^^xsd:dateTime .
   } ;
   solid:inserts {
     <#it-metadata>
-      crdt:updatedAt "2026-11-27T14:00:00Z"^^xsd:dateTime ;
-      crdt:deletedAt "2026-11-27T14:00:00Z"^^xsd:dateTime .
+      crdt:updatedAt "2026-11-27T14:00:00.000Z"^^xsd:dateTime ;
+      crdt:deletedAt "2026-11-27T14:00:00.000Z"^^xsd:dateTime .
 
-    <#it-operation-05c63b4f26c163ab3298647cbb2c18e9>
+    <#it-operation-9d28a6a72ab09ca612bf8ac955acc29d>
       a crdt:DeleteOperation ;
-      crdt:date "2026-11-27T14:00:00Z"^^xsd:dateTime ;
+      crdt:date "2026-11-27T14:00:00.000Z"^^xsd:dateTime ;
       crdt:resource <#it> .
   } .
 ```

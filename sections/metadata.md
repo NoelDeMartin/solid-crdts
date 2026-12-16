@@ -28,8 +28,8 @@ All `xsd:dateTime` literals MUST include an explicit timezone offset (such as UT
 
 <#it-metadata> a crdt:Metadata ;
   crdt:resource <#it> ;
-  crdt:createdAt "2026-11-27T10:00:00Z"^^xsd:dateTime ;
-  crdt:updatedAt "2026-11-27T10:00:00Z"^^xsd:dateTime .
+  crdt:createdAt "2026-11-27T10:00:00.000Z"^^xsd:dateTime ;
+  crdt:updatedAt "2026-11-27T10:00:00.000Z"^^xsd:dateTime .
 ```
 
 </aside>

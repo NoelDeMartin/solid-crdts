@@ -43,39 +43,32 @@ To enable deterministic deduplication when multiple [=clients=] independently de
 - `<resource-fragment>-operation-<md5>`, when the [=tracked resource=] IRI has a fragment identifier `<resource-fragment>`; or
 - `operation-<md5>`, when the [=tracked resource=] IRI has no fragment identifier.
 
-Here, `<md5>` is the lowercase hexadecimal MD5 digest computed over the UTF-8 serialization of a compact JSON array [[!RFC8259]] (with no insignificant whitespace) containing the following strings in order:
+Here, `<md5>` is the lowercase hexadecimal MD5 digest [[!RFC1321]] of the canonical form of the [=operation=]'s identifying statements, which are those with these predicates:
 
-1. The [=tracked resource=] IRI.
-2. The `crdt:date` timestamp serialized in UTC ISO 8601 format truncated to millisecond precision (`YYYY-MM-DDTHH:mm:ss.sssZ`).
-3. The concrete [=operation=] class IRI.
-4. The `crdt:property` IRI, if the [=operation=] is a subclass of `crdt:PropertyOperation`.
-5. Each `crdt:value` RDF term serialized in canonical form and sorted in ascending lexicographical order (by Unicode code point), if the [=operation=] is a subclass of `crdt:PropertyValueOperation`.
+1. `rdf:type`, with the concrete [=operation=] class.
+2. `crdt:resource`.
+3. `crdt:date`.
+4. `crdt:property`, if the [=operation=] is a subclass of `crdt:PropertyOperation`.
+5. Each `crdt:value`, if the [=operation=] is a subclass of `crdt:PropertyValueOperation`.
 
-For step 5, each RDF term MUST be serialized using the canonical N-Quads term representation defined in [[!RDF-CANON]] (Appendix A), with language tags normalized to lowercase:
+Other statements about the [=operation=] are left out, so that they never change its IRI. The subject of these statements is the [=operation=] IRI without its digest: the [=authoritative document=] IRI with the fragment identifier `<resource-fragment>-operation`, or `operation`, since the [=operation=]'s own IRI depends on the digest.
 
-- **IRIs**: `<iri>`
-- **`xsd:string` literals**: `"value"` (omitting the `xsd:string` datatype)
-- **Language-tagged literals**: `"value"@lang` (with `lang` in lowercase)
-- **Other typed literals**: `"value"^^<datatype>`
-
-Literal values MUST be escaped as specified in [[!RDF-CANON]] (Appendix A), which covers `"`, `\`, control characters, and characters outside the XML 1.1 `Char` production. Literals MUST use their lexical form as it appears in the RDF data, without any datatype-specific normalization (for example, `"007"^^xsd:integer` is serialized as `"007"^^<http://www.w3.org/2001/XMLSchema#integer>`, not `"7"^^<http://www.w3.org/2001/XMLSchema#integer>`).
+The canonical form of the statements is their canonical N-Quads, as produced by RDF Dataset Canonicalization [[!RDF-CANON]] and encoded in UTF-8.
 
 <aside class="example" title="Hash input for a crdt:SetPropertyOperation">
 
-For a `crdt:SetPropertyOperation` on `https://example.org/recipes/ramen#it` at `2026-11-27T12:00:00Z` setting `schema:recipeIngredient` to `"Hot Water"` and `"Instant Ramen Cup"`, the JSON array passed to MD5 is (formatted across multiple lines below for readability; insignificant whitespace is omitted before hashing):
+For a `crdt:SetPropertyOperation` on `https://example.org/recipes/ramen#it` at `2026-11-27T12:00:00.000Z` setting `schema:recipeIngredient` to `"Hot Water"` and `"Instant Ramen Cup"`, the canonical form passed to MD5 is:
 
-```json
-[
-    "https://example.org/recipes/ramen#it",
-    "2026-11-27T12:00:00.000Z",
-    "http://www.w3.org/ns/solid/crdt#SetPropertyOperation",
-    "https://schema.org/recipeIngredient",
-    "\"Hot Water\"",
-    "\"Instant Ramen Cup\""
-]
+```
+<https://example.org/recipes/ramen#it-operation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/solid/crdt#SetPropertyOperation> .
+<https://example.org/recipes/ramen#it-operation> <http://www.w3.org/ns/solid/crdt#date> "2026-11-27T12:00:00.000Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/recipes/ramen#it-operation> <http://www.w3.org/ns/solid/crdt#property> <https://schema.org/recipeIngredient> .
+<https://example.org/recipes/ramen#it-operation> <http://www.w3.org/ns/solid/crdt#resource> <https://example.org/recipes/ramen#it> .
+<https://example.org/recipes/ramen#it-operation> <http://www.w3.org/ns/solid/crdt#value> "Hot Water" .
+<https://example.org/recipes/ramen#it-operation> <http://www.w3.org/ns/solid/crdt#value> "Instant Ramen Cup" .
 ```
 
-This produces the operation IRI `https://example.org/recipes/ramen#it-operation-ccb712f2b61a0c12284f728f408911e9`.
+This produces the operation IRI `https://example.org/recipes/ramen#it-operation-ef09d2579d26149f275b04f2de98ee35`.
 
 </aside>
 
@@ -106,15 +99,15 @@ A [=client=] SHOULD use `crdt:SetPropertyOperation` when replacing the complete 
 _:patch a solid:InsertDeletePatch ;
   solid:deletes {
     <#it> schema:recipeIngredient "Broth", "Noodles", "Toppings" .
-    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
+    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00.000Z"^^xsd:dateTime .
   } ;
   solid:inserts {
     <#it> schema:recipeIngredient "Instant Ramen Cup", "Hot Water" .
-    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
+    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00.000Z"^^xsd:dateTime .
 
-    <#it-operation-ccb712f2b61a0c12284f728f408911e9>
+    <#it-operation-ef09d2579d26149f275b04f2de98ee35>
       a crdt:SetPropertyOperation ;
-      crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
+      crdt:date "2026-11-27T12:00:00.000Z"^^xsd:dateTime ;
       crdt:property schema:recipeIngredient ;
       crdt:resource <#it> ;
       crdt:value "Instant Ramen Cup", "Hot Water" .
@@ -143,15 +136,15 @@ A `crdt:AddPropertyOperation` adds one or more triples to the [=tracked resource
 
 _:patch a solid:InsertDeletePatch ;
   solid:deletes {
-    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
+    <#it-metadata> crdt:updatedAt "2026-11-27T11:00:00.000Z"^^xsd:dateTime .
   } ;
   solid:inserts {
     <#it> schema:recipeIngredient "Tare" .
-    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00Z"^^xsd:dateTime .
+    <#it-metadata> crdt:updatedAt "2026-11-27T12:00:00.000Z"^^xsd:dateTime .
 
-    <#it-operation-e12707330e02005fa41e7f5a83c10eaa>
+    <#it-operation-e1d03add326eb0a01621f2652cb303f0>
       a crdt:AddPropertyOperation ;
-      crdt:date "2026-11-27T12:00:00Z"^^xsd:dateTime ;
+      crdt:date "2026-11-27T12:00:00.000Z"^^xsd:dateTime ;
       crdt:property schema:recipeIngredient ;
       crdt:resource <#it> ;
       crdt:value "Tare" .
